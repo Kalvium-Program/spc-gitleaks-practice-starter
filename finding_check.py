@@ -33,6 +33,7 @@ res('secret-finding.md names a file, commit (7+ characters) and rule from the re
 leaked = any(len(m) >= 16 and m != 'REDACTED' for m in re.findall(r'[A-Za-z0-9_\-]{16,}', text) if any(m.startswith(p) for p in ('ghp_', 'AKIA', 'xoxb-', 'sk_live_', 'glpat-')))
 res('No unredacted secret value in secret-finding.md', not leaked and text != '')
 low = text.lower()
+low = low.split('## response', 1)[1] if '## response' in low else low
 order = [low.find(w) for w in ('revoke', 'rotate', 'remove')]
 res('Response steps appear in the order revoke, rotate, remove', all(i >= 0 for i in order) and order == sorted(order))
 if hit:
